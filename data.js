@@ -1,0 +1,155 @@
+// ALL YOUR TEXT LIVES HERE. Edit this file to change the site.
+// To add images to a project or job, put the file in the "public" folder and add
+//   images: [{ src: "/my-photo.jpg", caption: "What this shows" }]
+// to that item.
+
+export const site = {
+  name: "Khwab Kharb",
+  field: "Chemical engineering",
+  email: "khwabk@umich.edu",
+  linkedin: "", // paste your LinkedIn URL here, or leave empty to hide the button
+  school: "University of Michigan, Ann Arbor",
+  intro:
+    "I’m Khwab, a chemical engineering student at the University of Michigan. I’m currently doing modeling research on how nanocrystals assemble into clusters; before that, I synthesized metal-organic frameworks at the University of Washington and interned at Harley-Davidson. I’m most interested in how the behavior of tiny particles and reactions scales up into real processes.",
+  about: [
+    "I grew up in Thailand and finished high school at Shrewsbury International School in 2024. I started chemical engineering at the University of Washington in Seattle, and in 2026 I moved to the University of Michigan in Ann Arbor to finish my degree.",
+    "My work so far spans the lab bench and the computer: running high-pressure reactors to grow crystals, and now simulating how charged nanocrystals interact using molecular dynamics in Python. I like projects where I have to design an experiment, collect data, and work out what the data is telling me.",
+    "I speak English, Hindi and Thai. Outside of coursework I completed the Bronze and Gold levels of the Duke of Edinburgh International Award, took an eight-week multivariable calculus course at Stanford, and finished a MATLAB course.",
+  ],
+  education: [
+    { school: "University of Michigan, Ann Arbor", detail: "B.S. Chemical Engineering · Aug 2026 – Dec 2028" },
+    { school: "University of Washington, Seattle", detail: "B.S. Chemical Engineering · Sep 2024 – Jun 2026 · Dean’s List 2025, 2026" },
+  ],
+  coursework: "Process and Design Simulation, Fluid Mechanics, Process Dynamics and Control, Signals Programming, Multivariable Calculus",
+  skills: [
+    { title: "Programming and software", text: "Python, MATLAB, ChemCAD, AutoCAD, Onshape, SolidWorks" },
+    { title: "Lab techniques", text: "Titration, chromatography, reaction operation" },
+    { title: "Analysis", text: "Data analysis, process modeling, experimental design" },
+    { title: "Equipment", text: "Pumps, gas tanks, heat exchangers, reactors, sensors" },
+  ],
+};
+
+export const projects = [
+  {
+    id: "um-health",
+    title: "UM Health team",
+    blurb: "A two-semester Multidisciplinary Design Program team at Michigan, mentored by Prof. Nancy Love.",
+    type: "Team project, MDP",
+    year: "2027",
+    paragraphs: [
+      "I was selected for the UM Health team in the University of Michigan College of Engineering’s Multidisciplinary Design Program (MDP). MDP teams bring students from different majors together to work on a project with an outside sponsor, with a faculty mentor guiding the team. Mine is Prof. Nancy Love.",
+      "The project runs across Winter and Fall 2027. I’ll be working with teammates outside my own field, so part of the challenge is learning to explain chemical engineering ideas to people from other disciplines and learning theirs in return.",
+    ],
+    bullets: [
+      "Two-semester commitment covering Winter 2027 and Fall 2027.",
+      "Weekly in-person meetings with the project sponsor, plus weekly team working time.",
+      "Multidisciplinary team, with the expectation of working beyond my traditional area of study.",
+    ],
+  },
+  {
+    id: "chem-e-car",
+    title: "ChemE Car",
+    blurb: "Designing and testing the stopping mechanism for the University of Michigan chemical-powered car.",
+    type: "Student team",
+    year: "Aug 2026 – Present",
+    paragraphs: [
+      "ChemE Car is a student team that builds a small car powered and stopped by a chemical reaction. I’m on the stopping subteam, which is responsible for making the car halt at a precise distance.",
+    ],
+    bullets: [
+      "Researching which stopping methods are the easiest to control and the most reliable.",
+      "Running repeated tests while changing one variable at a time.",
+      "Collecting and analyzing the test data to decide which design to carry forward.",
+    ],
+  },
+  {
+    id: "snap-through",
+    title: "Thermal decomposition of viscoelastic snap-through elements",
+    blurb: "A 20-page independent research paper written through the Cambridge Centre of International Research.",
+    type: "Research paper",
+    year: "Oct 2023 – Feb 2024",
+    paragraphs: [
+      "Through the Cambridge Centre of International Research, I wrote a research paper on the question: what impact does thermal decomposition have on viscoelastic snap-through elements?",
+      "It was my first full research project: finding sources, keeping track of them, building a model, and writing the results up in a structured paper.",
+    ],
+    bullets: [
+      "Found, stored and cited the sources for the paper.",
+      "Wrote 20 pages with an introduction, modelling, results, discussion, conclusion and bibliography.",
+    ],
+  },
+];
+
+export const experience = [
+  {
+    id: "nanocrystal-modeling",
+    org: "Nanocrystal assembly research",
+    role: "Student Researcher",
+    dates: "Current",
+    location: "",
+    blurb: "Simulating how charged nanocrystals self-assemble into clusters, advised by Prof. Thomas Truskett.",
+    paragraphs: [
+      "Plasmonic nanocrystals respond to light differently depending on how they are arranged, and clusters of them (called metafluids) could give unusual optical properties. Building those clusters with e-beam lithography is slow and produces fixed structures. This theory and modeling project asks whether clusters can instead assemble on their own.",
+      "The idea is to combine two competing forces: a short-range attraction that pulls nanocrystals together, and a long-range electrostatic repulsion from their charge that stops the clusters from growing without limit. This pairing is called short-range attraction, long-range repulsion (SALR). I work with my mentor Tsung-Lun Lee, and my advisor is Prof. Thomas Truskett.",
+    ],
+    intro: "During my time on this project, I have worked on the following:",
+    bullets: [
+      "Using molecular dynamics simulations, with interaction potentials from classical colloid theory, to predict the structures that SALR nanocrystals form.",
+      "Studying how colloid diameter, colloid concentration, salt concentration, polymer concentration and polymer size change the assembled structure.",
+      "Learning the basics of colloidal dynamics, assembly and thermodynamics.",
+      "Writing Python for the simulations, and using GitHub for collaborative development.",
+      "Analyzing and visualizing large datasets to interpret the results.",
+    ],
+  },
+  {
+    id: "mof-research",
+    org: "University of Washington",
+    role: "Undergraduate Researcher",
+    dates: "Sep 2025 – Jun 2026",
+    location: "Seattle, WA",
+    blurb: "Synthesized metal-organic frameworks (MOFs) using supercritical CO₂.",
+    paragraphs: [
+      "Metal-organic frameworks are crystalline materials built from metal ions linked by organic molecules. In this lab, I worked on making them with supercritical CO₂, which means running the reaction in a high-pressure reactor where carefully controlled temperature and pressure help the crystals grow.",
+    ],
+    intro: "During my time in the lab, I worked on the following:",
+    bullets: [
+      "Prepared the precursor solutions for each synthesis.",
+      "Operated high-pressure reactors and controlled temperature and pressure to promote crystal growth.",
+      "Recorded and analyzed the experimental data.",
+    ],
+  },
+  {
+    id: "harley-davidson",
+    org: "Harley-Davidson",
+    role: "Engineer Intern",
+    dates: "Jul – Aug 2024",
+    location: "Rayong, Thailand",
+    blurb: "Assisted in manufacturing critical motorcycle components.",
+    paragraphs: [
+      "I spent a summer as an engineering intern at Harley-Davidson’s plant in Rayong, Thailand, learning how motorcycle components move through a manufacturing process.",
+    ],
+    intro: "During the internship, I worked on the following:",
+    bullets: [
+      "Observed and assisted in the manufacturing of critical motorcycle components.",
+      "Performed thorough risk assessments before executing projects, minimizing hazards and delays during implementation.",
+      "Analyzed data and looked for patterns to increase efficiency and overall product performance.",
+    ],
+  },
+  {
+    id: "sankash",
+    org: "Sankash",
+    role: "Intern",
+    dates: "Aug – Sep 2023",
+    location: "Delhi, India",
+    blurb: "Worked on a customer-facing website and customer research.",
+    paragraphs: [
+      "At Sankash, I worked on the product and customer side of the business, helping shape how customers experience the company’s new website and payment services.",
+    ],
+    intro: "During the internship, I worked on the following:",
+    bullets: [
+      "Assisted in the design and development of Sankash’s new customer-facing website.",
+      "Conducted primary research on direct and indirect customers.",
+      "Validated customer touch points to improve user experience.",
+      "Supported Voice of Customer initiatives.",
+      "Contributed to Product Requirements Documents (PRDs) for payment gateway services.",
+    ],
+  },
+];
