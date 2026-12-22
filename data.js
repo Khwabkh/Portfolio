@@ -1,3 +1,5 @@
+import carPic from "./chem-e-car.jpg";
+
 // ALL YOUR TEXT LIVES HERE. Edit this file to change the site.
 // To add images to a project or job, put the file in the "public" folder and add
 //   images: [{ src: "/my-photo.jpg", caption: "What this shows" }]
@@ -29,10 +31,7 @@ export const site = {
     {
       school: "University of Michigan, Ann Arbor",
       when: "Aug 2026 – Dec 2028",
-      points: [
-        "B.S. Chemical Engineering",
-        "Relevant coursework: Process and Design Simulation, Fluid Mechanics, Process Dynamics and Control, Signals Programming, Multivariable Calculus",
-      ],
+      points: ["B.S. Chemical Engineering"],
     },
   ],
   skills: [
@@ -75,6 +74,27 @@ export const projects = [
       "Researching which stopping methods are the easiest to control and the most reliable.",
       "Running repeated tests while changing one variable at a time.",
       "Collecting and analyzing the test data to decide which design to carry forward.",
+    ],
+    images: [
+      { src: carPic, caption: "The ChemE Car", alt: "White boxy ChemE Car with four black wheels and a small smiley face on the front" },
+    ],
+    extra: [
+      {
+        heading: "Current research: the chameleon reaction",
+        paragraphs: [
+          "My group is testing multiple reactions, and I am researching a specific one called the chameleon reaction. The reaction between glucose and potassium permanganate is a redox reaction in which permanganate is reduced in stages, and each stage shows up as a color change in the solution.",
+          "Right now, we are working to reduce the time the reaction takes to reach yellow, so that we can find a curve we can use at competitions.",
+        ],
+        equationsHeading: "Relevant equations",
+        equations: [
+          { label: "Overall reaction, balanced", text: "3 C₆H₁₂O₆ + 2 KMnO₄ + NaOH → 2 KC₆H₁₁O₇ + NaC₆H₁₁O₇ + 2 MnO₂ + 2 H₂O" },
+          { label: "Glucose is oxidized to gluconate", text: "C₆H₁₂O₆ + 3 OH⁻ → C₆H₁₁O₇⁻ + 2 H₂O + 2 e⁻" },
+          { label: "Permanganate is reduced to manganate, Mn(VII) to Mn(VI)", text: "MnO₄⁻ + e⁻ → MnO₄²⁻" },
+          { label: "Manganate is reduced to manganese dioxide, Mn(VI) to Mn(IV)", text: "MnO₄²⁻ + 2 H₂O + 2 e⁻ → MnO₂ + 4 OH⁻" },
+          { label: "Color sequence", text: "Blue → Green → Yellow" },
+        ],
+        closing: "We would use sensors to make the car start at blue and stop at yellow.",
+      },
     ],
   },
   {

@@ -132,7 +132,20 @@ function Detail({ kind }) {
       {item.intro && <p className="prose">{item.intro}</p>}
       <ul className="prose">{item.bullets.map((b, n) => <li key={n}>{b}</li>)}</ul>
       {item.images?.map((im) => (
-        <figure key={im.src}><img src={im.src} alt={im.caption} /><figcaption>{im.caption}</figcaption></figure>
+        <figure key={im.src}><img src={im.src} alt={im.alt || im.caption} /><figcaption>{im.caption}</figcaption></figure>
+      ))}
+      {item.extra?.map((s) => (
+        <section key={s.heading} className="extra">
+          <h2>{s.heading}</h2>
+          {s.paragraphs.map((t, n) => <p key={n} className="prose">{t}</p>)}
+          {s.equations && (
+            <>
+              <h3 className="eqh">{s.equationsHeading}</h3>
+              {s.equations.map((e) => <p key={e.text} className="eq">{e.label && <small>{e.label}</small>}{e.text}</p>)}
+            </>
+          )}
+          {s.closing && <p className="prose">{s.closing}</p>}
+        </section>
       ))}
       <nav className="pager" aria-label={`${label} navigation`}>
         <Link to="/" state={{ open: kind }}>Back · All {kind} ↑</Link>

@@ -84,3 +84,13 @@ footer a{text-decoration:underline}
 .timeline ul li{margin:.2rem 0}
 .skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem}
 .skillgrid p{margin:.1rem 0 0;color:var(--mute);font-size:.96rem}
+/* v4: one font in About, ChemE extras */
+.about,.about h1,.about .tagline{font-family:"Inter Tight",system-ui,sans-serif}
+.about h1{letter-spacing:-.03em}
+.about .lead{font-size:inherit;color:var(--ink);max-width:40rem;margin:0 0 1em}
+.extra{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--line)}
+.extra h2{font-size:1.7rem}
+.eqh{margin:1.5rem 0 .6rem}
+.eq{max-width:40rem;margin:.4rem 0;padding:.8rem 1rem;border:1px solid var(--line);border-radius:8px;overflow-x:auto;font-size:1.02rem}
+figure img{width:100%;max-width:34rem}
+.eq small{display:block;color:var(--mute);font-size:.82rem;margin-bottom:.15rem}
