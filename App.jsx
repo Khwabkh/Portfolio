@@ -131,6 +131,7 @@ function Detail({ kind }) {
       {item.paragraphs.map((t, n) => <p key={n} className="prose">{t}</p>)}
       {item.intro && <p className="prose">{item.intro}</p>}
       <ul className="prose">{item.bullets.map((b, n) => <li key={n}>{b}</li>)}</ul>
+      {item.afterBullets?.map((t, n) => <p key={n} className="prose">{t}</p>)}
       {item.images?.map((im) => (
         <figure key={im.src}><img src={im.src} alt={im.alt || im.caption} /><figcaption>{im.caption}</figcaption></figure>
       ))}

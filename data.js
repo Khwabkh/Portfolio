@@ -132,8 +132,8 @@ export const experience = [
   },
   {
     id: "mof-research",
-    org: "University of Washington",
-    role: "Undergraduate Researcher",
+    org: "MOF synthesis using supercritical CO₂",
+    role: "Undergraduate Researcher, University of Washington",
     dates: "Sep 2025 – Jun 2026",
     location: "Seattle, WA",
     blurb: "Synthesized metal-organic frameworks (MOFs) using supercritical CO₂.",
@@ -145,6 +145,10 @@ export const experience = [
       "Prepared the precursor solutions for each synthesis.",
       "Operated high-pressure reactors and controlled temperature and pressure to promote crystal growth.",
       "Recorded and analyzed the experimental data.",
+    ],
+    afterBullets: [
+      "I ran these experiments either by myself or sometimes alongside my PhD mentor. There were times when the system would not reach the desired pressure or temperature, and we had to find solutions quickly. This developed my critical thinking.",
+      "A couple of times, I was also assigned side projects. For example, once I had to use CAD to design a 3D box to hold one of our appliances and attach it to the wall, because we were running out of space in the fume hood.",
     ],
   },
   {
