@@ -53,3 +53,17 @@ footer a{text-decoration:none}
 footer p{margin:0}
 @media(max-width:640px){.row{grid-template-columns:1fr}footer{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* v2: about-first home page */
+.about{display:grid;grid-template-columns:minmax(0,23rem) 1fr;gap:3.5rem;align-items:start;padding:3.5rem 0 2.5rem}
+.me{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 25%;border-radius:12px;position:sticky;top:5rem}
+.about h1{margin-bottom:1rem}
+.about .lead{margin-bottom:1.2rem}
+.mini{color:var(--mute);font-size:.95rem;margin:1rem 0}
+.mini strong{color:var(--ink)}
+.btns{margin-top:1.8rem}
+.btn.on{background:var(--accent);color:var(--on)}
+.panel{scroll-margin-top:4.5rem;border-top:1px solid var(--line);padding:2.5rem 0 3rem;min-height:0}
+.panel:empty{display:none}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem 2rem}
+footer a{text-decoration:underline}
+@media(max-width:760px){.about{grid-template-columns:1fr;gap:1.5rem}.me{max-width:20rem;position:static}}

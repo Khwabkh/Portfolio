@@ -1,47 +1,19 @@
-import { useEffect, useState } from "react";
-import { Routes, Route, Link, NavLink, useParams, useLocation, Navigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Routes, Route, Link, useParams, useLocation, Navigate } from "react-router-dom";
 import { site, projects, experience } from "./data";
+import me from "./me.jpg";
 
 const pad = (n) => String(n).padStart(2, "0");
 
 function ScrollTop() {
-  const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  const { pathname, state } = useLocation();
+  useEffect(() => { if (!state?.open) window.scrollTo(0, 0); }, [pathname]);
   return null;
-}
-
-function Links() {
-  const [copied, setCopied] = useState(false);
-  const copy = () => {
-    navigator.clipboard?.writeText(site.email).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    });
-  };
-  return (
-    <div className="btns">
-      <a className="btn solid" href={`mailto:${site.email}`}>Email</a>
-      {site.linkedin && <a className="btn" href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
-      <button className="btn" onClick={copy}>{copied ? "Copied" : "Copy email"}</button>
-    </div>
-  );
-}
-
-function Hero() {
-  return (
-    <header className="hero">
-      <p className="tagline">{site.field}</p>
-      <h1>{site.name}</h1>
-      <p className="lead">{site.intro}</p>
-      <Link className="more" to="/about">↳ More about me</Link>
-      <Links />
-    </header>
-  );
 }
 
 function ProjectsList() {
   return (
-    <section className="block">
+    <section>
       <h2>Selected projects</h2>
       {projects.map((p, i) => (
         <Link key={p.id} to={`/projects/${p.id}`} className="row">
@@ -59,11 +31,9 @@ function ProjectsList() {
 }
 
 function ExperienceList() {
-  const current = experience.filter((e) => /current|present/i.test(e.dates)).length;
   return (
-    <section className="block">
+    <section>
       <h2>Experience</h2>
-      <p className="sub">{experience.length} roles · {current} current</p>
       {experience.map((e, i) => (
         <Link key={e.id} to={`/experience/${e.id}`} className="row">
           <span className="num">{pad(i + 1)}</span>
@@ -78,35 +48,43 @@ function ExperienceList() {
   );
 }
 
-function Contact() {
-  return (
-    <section className="block">
-      <h2>Get in touch</h2>
-      <p className="lead">{site.email}</p>
-      <Links />
-    </section>
+function Home() {
+  const { state } = useLocation();
+  const [open, setOpen] = useState(state?.open || null);
+  const panel = useRef(null);
+  useEffect(() => {
+    if (open) panel.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [open]);
+  const toggle = (k) => setOpen(open === k ? null : k);
+  const tab = (k, label) => (
+    <button className={"btn" + (open === k ? " on" : "")} aria-expanded={open === k} aria-controls="panel" onClick={() => toggle(k)}>
+      {label} <span aria-hidden="true">{open === k ? "▴" : "▾"}</span>
+    </button>
   );
-}
-
-function About() {
   return (
-    <section className="block page">
-      <h1 className="h1s">About me</h1>
-      {site.about.map((t, i) => <p key={i} className="prose">{t}</p>)}
-      <h2>Education</h2>
-      {site.education.map((e) => (
-        <p key={e.school} className="prose"><strong>{e.school}</strong><br />{e.detail}</p>
-      ))}
-      <p className="prose"><strong>Coursework:</strong> {site.coursework}</p>
-      <h2>Skills</h2>
-      <div className="skills">
-        {site.skills.map((s) => (
-          <div key={s.title}><strong>{s.title}</strong><p>{s.text}</p></div>
-        ))}
+    <>
+      <header className="about">
+        <img className="me" src={me} alt="Khwab Kharb leaning on a window sill in a white shirt and paint-splattered jeans" />
+        <div>
+          <p className="tagline">{site.field}</p>
+          <h1>{site.name}</h1>
+          <p className="lead">{site.intro}</p>
+          {site.about.map((t, i) => <p key={i} className="prose">{t}</p>)}
+          <p className="mini"><strong>Education</strong><br />{site.education.map((e) => <span key={e.school}>{e.school}, {e.detail}<br /></span>)}</p>
+          <p className="mini"><strong>Skills</strong><br />{site.skills.map((s) => s.text).join(" · ")}</p>
+          <div className="btns">
+            {tab("projects", "Projects")}
+            {tab("experience", "Experience")}
+            <a className="btn solid" href={`mailto:${site.email}`}>Email me</a>
+            {site.linkedin && <a className="btn" href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
+          </div>
+        </div>
+      </header>
+      <div ref={panel} id="panel" className="panel">
+        {open === "projects" && <ProjectsList />}
+        {open === "experience" && <ExperienceList />}
       </div>
-      <Link className="more" to="/projects">↳ See my projects</Link>
-      <Links />
-    </section>
+    </>
   );
 }
 
@@ -122,7 +100,7 @@ function Detail({ kind }) {
     ? [["Type", item.type], ["Year", item.year]]
     : [["Role", item.role], ["Dates", item.dates], ["Location", item.location]];
   return (
-    <article className="block page">
+    <article className="page">
       <p className="num">{label} {pad(i + 1)} / {pad(list.length)}</p>
       <h1 className="h1s">{item.title || item.org}</h1>
       <dl className="meta">
@@ -137,7 +115,7 @@ function Detail({ kind }) {
         <figure key={im.src}><img src={im.src} alt={im.caption} /><figcaption>{im.caption}</figcaption></figure>
       ))}
       <nav className="pager" aria-label={`${label} navigation`}>
-        <Link to={`/${kind}`}>Back · All {kind} ↑</Link>
+        <Link to="/" state={{ open: kind }}>Back · All {kind} ↑</Link>
         <Link to={`/${kind}/${next.id}`}>Next · {next.title || next.org} →</Link>
       </nav>
     </article>
@@ -151,39 +129,21 @@ export default function App() {
       <a className="skip" href="#main">Skip to content</a>
       <div className="bar">
         <Link to="/" className="brand">{site.name}</Link>
-        <nav aria-label="Main">
-          <NavLink to="/about">About</NavLink>
-          <NavLink to="/projects">Projects</NavLink>
-          <NavLink to="/experience">Experience</NavLink>
-          <NavLink to="/contact">Contact</NavLink>
-          <a className="btn solid small" href={`mailto:${site.email}`}>Email</a>
-        </nav>
+        <a className="btn solid small" href={`mailto:${site.email}`}>Email me</a>
       </div>
       <main id="main">
         <Routes>
-          <Route path="/" element={<><Hero /><ProjectsList /><ExperienceList /><Contact /></>} />
-          <Route path="/about" element={<About />} />
-          <Route path="/projects" element={<ProjectsList />} />
+          <Route path="/" element={<Home />} />
           <Route path="/projects/:id" element={<Detail kind="projects" />} />
-          <Route path="/experience" element={<ExperienceList />} />
           <Route path="/experience/:id" element={<Detail kind="experience" />} />
-          <Route path="/contact" element={<Contact />} />
+          <Route path="/projects" element={<Navigate to="/" state={{ open: "projects" }} replace />} />
+          <Route path="/experience" element={<Navigate to="/" state={{ open: "experience" }} replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
       <footer>
-        <div>
-          <strong>Navigation</strong>
-          <Link to="/about">About</Link><Link to="/projects">Projects</Link>
-          <Link to="/experience">Experience</Link><Link to="/contact">Contact</Link>
-        </div>
-        <div>
-          <strong>Elsewhere</strong>
-          {site.linkedin && <a href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
-          <a href={`mailto:${site.email}`}>Email</a>
-          <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Back to top ↑</a>
-        </div>
-        <p>{site.name}, {site.field.toLowerCase()}<br />{site.school}</p>
+        <p>{site.name}, {site.field.toLowerCase()} · {site.school}</p>
+        <p><a href={`mailto:${site.email}`}>{site.email}</a> · <a href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Back to top ↑</a></p>
       </footer>
     </>
   );
