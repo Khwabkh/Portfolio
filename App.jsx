@@ -68,10 +68,30 @@ function Home() {
         <div>
           <p className="tagline">{site.field}</p>
           <h1>{site.name}</h1>
-          <p className="lead">{site.intro}</p>
-          {site.about.map((t, i) => <p key={i} className="prose">{t}</p>)}
-          <p className="mini"><strong>Education</strong><br />{site.education.map((e) => <span key={e.school}>{e.school}, {e.detail}<br /></span>)}</p>
-          <p className="mini"><strong>Skills</strong><br />{site.skills.map((s) => s.text).join(" · ")}</p>
+          <p className="lead">{site.about[0]}</p>
+          {site.about.slice(1).map((t, i) => <p key={i} className="prose">{t}</p>)}
+          <div className="drops">
+            <details className="drop">
+              <summary>Education</summary>
+              <ol className="timeline">
+                {site.timeline.map((s) => (
+                  <li key={s.school}>
+                    <strong>{s.school}</strong>
+                    <span className="when">{s.when}</span>
+                    <ul>{s.points.map((p) => <li key={p}>{p}</li>)}</ul>
+                  </li>
+                ))}
+              </ol>
+            </details>
+            <details className="drop">
+              <summary>Skills</summary>
+              <div className="skillgrid">
+                {site.skills.map((s) => (
+                  <div key={s.title}><strong>{s.title}</strong><p>{s.text}</p></div>
+                ))}
+              </div>
+            </details>
+          </div>
           <div className="btns">
             {tab("projects", "Projects")}
             {tab("experience", "Experience")}

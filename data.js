@@ -9,23 +9,39 @@ export const site = {
   email: "khwabk@umich.edu",
   linkedin: "", // paste your LinkedIn URL here, or leave empty to hide the button
   school: "University of Michigan, Ann Arbor",
-  intro:
-    "I’m Khwab, a chemical engineering student at the University of Michigan. I’m currently doing modeling research on how nanocrystals assemble into clusters; before that, I synthesized metal-organic frameworks at the University of Washington and interned at Harley-Davidson. I’m most interested in how the behavior of tiny particles and reactions scales up into real processes.",
   about: [
-    "I grew up in Thailand and finished high school at Shrewsbury International School in 2024. I started chemical engineering at the University of Washington in Seattle, and in 2026 I moved to the University of Michigan in Ann Arbor to finish my degree.",
-    "My work so far spans the lab bench and the computer: running high-pressure reactors to grow crystals, and now simulating how charged nanocrystals interact using molecular dynamics in Python. I like projects where I have to design an experiment, collect data, and work out what the data is telling me.",
-    "I speak English, Hindi and Thai. Outside of coursework I completed the Bronze and Gold levels of the Duke of Edinburgh International Award, took an eight-week multivariable calculus course at Stanford, and finished a MATLAB course.",
+    "My name is Khwab Kharb. I grew up in Thailand and speak English, Thai and Hindi. I’m currently a chemical engineering student at the University of Michigan, and I’m intrigued by the way chemicals interact with each other. That curiosity is what drives me to figure out why very small things behave the way they do.",
+    "Right now I’m doing modeling research on how nanocrystals assemble themselves into clusters, which means a lot of Python and a lot of simulations. I’m also working with the UM Health design team and I’m part of the ChemE Car club team.",
+    "Outside of work and engineering, I’m pretty sporty. I played basketball competitively in Thailand, I hit the gym, and I love hunting down restaurants with strange menus and dishes I can’t pronounce.",
   ],
-  education: [
-    { school: "University of Michigan, Ann Arbor", detail: "B.S. Chemical Engineering · Aug 2026 – Dec 2028" },
-    { school: "University of Washington, Seattle", detail: "B.S. Chemical Engineering · Sep 2024 – Jun 2026 · Dean’s List 2025, 2026" },
+  // Education timeline, shown top to bottom in this order.
+  timeline: [
+    {
+      school: "Shrewsbury International School, Thailand",
+      when: "Graduated June 2024",
+      points: ["A-levels: Mathematics, Further Mathematics, Chemistry, Physics", "SAT: 1500"],
+    },
+    {
+      school: "University of Washington, Seattle",
+      when: "Sep 2024 – Jun 2026",
+      points: ["B.S. Chemical Engineering", "Dean’s List 2025 and 2026"],
+    },
+    {
+      school: "University of Michigan, Ann Arbor",
+      when: "Aug 2026 – Dec 2028",
+      points: [
+        "B.S. Chemical Engineering",
+        "Relevant coursework: Process and Design Simulation, Fluid Mechanics, Process Dynamics and Control, Signals Programming, Multivariable Calculus",
+      ],
+    },
   ],
-  coursework: "Process and Design Simulation, Fluid Mechanics, Process Dynamics and Control, Signals Programming, Multivariable Calculus",
   skills: [
     { title: "Programming and software", text: "Python, MATLAB, ChemCAD, AutoCAD, Onshape, SolidWorks" },
     { title: "Lab techniques", text: "Titration, chromatography, reaction operation" },
     { title: "Analysis", text: "Data analysis, process modeling, experimental design" },
     { title: "Equipment", text: "Pumps, gas tanks, heat exchangers, reactors, sensors" },
+    { title: "Languages", text: "English, Hindi, Thai" },
+    { title: "Also", text: "Stanford multivariable calculus course, MATLAB course, Duke of Edinburgh International Award (Bronze and Gold)" },
   ],
 };
 
