@@ -1,5 +1,3 @@
-import carPic from "./chem-e-car.jpg";
-
 // ALL YOUR TEXT LIVES HERE. Edit this file to change the site.
 // To add images to a project or job, put the file in the "public" folder and add
 //   images: [{ src: "/my-photo.jpg", caption: "What this shows" }]
@@ -74,9 +72,6 @@ export const projects = [
       "Researching which stopping methods are the easiest to control and the most reliable.",
       "Running repeated tests while changing one variable at a time.",
       "Collecting and analyzing the test data to decide which design to carry forward.",
-    ],
-    images: [
-      { src: carPic, caption: "The ChemE Car", alt: "White boxy ChemE Car with four black wheels and a small smiley face on the front" },
     ],
     extra: [
       {
